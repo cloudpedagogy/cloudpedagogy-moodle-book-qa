@@ -1,4 +1,4 @@
-# Installation Guide
+# Moodle Book QA and Recovery Toolkit — Installation Guide
 
 # Requirements
 
@@ -6,6 +6,7 @@ Recommended:
 
 ```text
 Python 3.11+
+Pandoc
 ```
 
 ---
@@ -48,13 +49,17 @@ python -m venv .venv
 pip install beautifulsoup4
 ```
 
-Future planned dependency:
+---
 
-```text
-pandoc
+# Pandoc Requirement
+
+Pandoc is required for DOCX reconstruction support.
+
+Check installation:
+
+```bash
+pandoc --version
 ```
-
-for DOCX reconstruction support.
 
 ---
 
@@ -74,7 +79,7 @@ input/original/example_moodle_book.zip
 
 ---
 
-# Run Audit
+# Run QA Audit
 
 ```bash
 python src/moodlebook_qa/cli.py audit "input/original/example_moodle_book.zip"
@@ -88,7 +93,7 @@ python src/moodlebook_qa/cli.py audit "input/original/example_moodle_book.zip" -
 
 ---
 
-# Generated Outputs
+# QA Outputs
 
 Reports generated in:
 
@@ -96,10 +101,43 @@ Reports generated in:
 output/reports/<book_id>/
 ```
 
-Includes:
+Generated files:
 
-- qa_report.md
-- qa_summary.csv
+```text
+qa_report.md
+qa_report.txt
+qa_summary.csv
+```
+
+---
+
+# Export Separate DOCX Files
+
+```bash
+python src/moodlebook_qa/cli.py export-docx "input/original/example_moodle_book.zip"
+```
+
+Example outputs:
+
+```text
+01_introduction_to_r.docx
+02_data_visualisation.docx
+03_linear_models.docx
+```
+
+---
+
+# Export Combined DOCX File
+
+```bash
+python src/moodlebook_qa/cli.py export-docx "input/original/example_moodle_book.zip" --single-docx
+```
+
+Example output:
+
+```text
+output/docx/<book_id>/<book_id>_combined.docx
+```
 
 ---
 
@@ -108,7 +146,7 @@ Includes:
 The toolkit currently operates as:
 
 ```text
-read-only analysis
+read-only analysis and reconstruction
 ```
 
 It:
@@ -117,3 +155,5 @@ It:
 - does not directly connect to Moodle
 - does not overwrite exported packages
 - does not automatically re-import content
+
+All workflows operate against exported Moodle Book copies only.

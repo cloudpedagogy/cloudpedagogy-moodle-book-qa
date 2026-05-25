@@ -1,8 +1,8 @@
-# Moodle Book QA Toolkit — Project Specification
+# Moodle Book QA and Recovery Toolkit — Project Specification
 
 ## Purpose
 
-The Moodle Book QA Toolkit is a governance-oriented workflow system for auditing exported Moodle Book IMS Content Packages offline.
+The Moodle Book QA and Recovery Toolkit is a governance-oriented workflow system for auditing, reconstructing, and recovering exported Moodle Book IMS Content Packages offline.
 
 The toolkit supports:
 
@@ -10,7 +10,9 @@ The toolkit supports:
 - structural inspection
 - package review
 - Moodle Book governance workflows
+- offline accessibility triage
 - recovery and preservation support
+- editable DOCX reconstruction
 
 The system is intentionally designed around:
 
@@ -32,6 +34,7 @@ The project aims to:
 4. Support recovery where original editable source files no longer exist
 5. Enable safer governance-oriented review processes
 6. Provide export-based validation prior to Moodle re-import
+7. Reconstruct editable Word representations of Moodle Books
 
 ---
 
@@ -45,7 +48,8 @@ Moodle Book
 → Local Extraction
 → HTML/CSS Inspection
 → Accessibility Analysis
-→ Markdown + CSV Reporting
+→ QA Reporting
+→ Optional DOCX Reconstruction
 ```
 
 ---
@@ -73,6 +77,7 @@ Implemented checks include:
 Generated outputs include:
 
 - Markdown QA reports
+- TXT QA reports
 - CSV issue summaries
 - package inventories
 - accessibility triage summaries
@@ -92,27 +97,11 @@ The toolkit currently supports:
 
 ---
 
-# Planned Features
+# DOCX Reconstruction
 
-## HTML Reconstruction
+Implemented commands:
 
-Planned command:
-
-```bash
-python src/moodlebook_qa/cli.py build-html "path/to/book.zip"
-```
-
-Purpose:
-
-- reconstruct ordered combined HTML
-- preserve chapter ordering
-- support recovery workflows
-
----
-
-## DOCX Reconstruction
-
-Planned command:
+## Separate Chapter DOCX Export
 
 ```bash
 python src/moodlebook_qa/cli.py export-docx "path/to/book.zip"
@@ -120,9 +109,30 @@ python src/moodlebook_qa/cli.py export-docx "path/to/book.zip"
 
 Purpose:
 
-- reconstruct editable Word documents
-- recover legacy Moodle Book content
-- support Books where source files no longer exist
+- reconstruct editable chapter DOCX files
+- preserve chapter ordering
+- preserve embedded images/media
+- recover editable representations of Moodle Books
+
+Example outputs:
+
+```text
+01_introduction_to_r.docx
+02_data_visualisation.docx
+03_linear_models.docx
+```
+
+## Combined Moodle Book DOCX Export
+
+```bash
+python src/moodlebook_qa/cli.py export-docx "path/to/book.zip" --single-docx
+```
+
+Purpose:
+
+- reconstruct a single editable Word representation of the entire Moodle Book
+- preserve Moodle chapter ordering
+- support offline review and redesign workflows
 
 Expected pipeline:
 
@@ -131,6 +141,7 @@ IMS ZIP
 → HTML extraction
 → chapter reconstruction
 → media path rewriting
+→ combined HTML generation
 → Pandoc conversion
 → DOCX output
 ```
@@ -142,7 +153,7 @@ IMS ZIP
 The toolkit is intended as:
 
 ```text
-screening + triage + governance support
+screening + triage + governance + recovery support
 ```
 
 It is NOT intended to replace:
@@ -151,6 +162,7 @@ It is NOT intended to replace:
 - browser-based accessibility testing
 - manual pedagogic review
 - human accessibility judgement
+- final accessibility sign-off
 
 ---
 
@@ -159,7 +171,7 @@ It is NOT intended to replace:
 The current workflow operates as:
 
 ```text
-read-only analysis
+read-only analysis and reconstruction
 ```
 
 The toolkit:
@@ -175,6 +187,23 @@ This helps maintain:
 - workflow transparency
 - governance alignment
 - low operational risk
+
+---
+
+# Recovery and Preservation Positioning
+
+One important capability of the toolkit is recovery of editable representations of Moodle Books where original source Word documents may no longer exist.
+
+This supports:
+
+- archival workflows
+- redesign/review workflows
+- offline review
+- tracked changes workflows
+- migration planning
+- preservation of institutional learning materials
+
+The reconstructed DOCX outputs can preserve embedded images/media from Moodle Book exports, which standard Moodle Word export workflows do not always retain reliably.
 
 ---
 
